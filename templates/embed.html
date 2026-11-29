@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ site.domain }}/">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,800&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url('static/css/site.css') }}?v={{ build.version }}">
+<style>.credit{font-size:13px;text-align:right;margin:8px 16px 16px}.credit a{color:inherit}.embed-h1{position:absolute;left:-9999px}</style>
+</head>
+<body>
+<h1 class="embed-h1">Long service leave payout checker</h1>
+{% include "_checker.html" %}
+<p class="credit">Long service leave checker for every state by <a href="{{ site.domain }}/" target="_blank" rel="noopener">LongServiceCheck</a>. Rules checked {{ fmt_date(rules.verified_on) }}.</p>
+<script type="application/json" id="lsl-rules">{{ rules | tojson }}</script>
+<script src="{{ url('static/js/engine.js') }}?v={{ build.version }}"></script>
+<script src="{{ url('static/js/checker.js') }}?v={{ build.version }}"></script>
+</body>
+</html>

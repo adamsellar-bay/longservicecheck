@@ -214,6 +214,14 @@ def main():
                                                    description="Long service leave in every Australian state and territory side by side: entitlement, when it's paid out if you leave, and who enforces it."),
            jsonld=[{"@context": "https://schema.org", "@graph": [org, crumbs([("Home", ""), ("Rules by state", "rules-by-state/")])]}])
 
+    # ---------- embeddable checker ----------
+    render("embed.html", "embed/checker/", Page(path="embed/checker/", title="Long service leave checker (embed) | LongServiceCheck",
+           description="Embeddable long service leave payout checker for every Australian state and territory.", noindex=True),
+           checker_title="Check your long service leave payout", preset="")
+    render("embed_info.html", "add-to-your-site/", Page(path="add-to-your-site/", title="Free long service leave checker for your website",
+           description="Add a free, ad-free long service leave payout checker to your website. Covers every state, updates itself when rules change. Copy one line."),
+           jsonld=[{"@context": "https://schema.org", "@graph": [org, crumbs([("Home", ""), ("Add the checker to your site", "add-to-your-site/")])]}])
+
     # ---------- resign finding ----------
     def resign_row(st):
         def calc(yrs, reason):

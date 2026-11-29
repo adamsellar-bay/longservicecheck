@@ -42,7 +42,7 @@
       <p><b>{{ site.brand }}</b> is a free, independent check of long service leave owed when a job ends, for every Australian state and territory. No employer, payroll company or law firm pays us, and we don't collect your details: the checker runs in your browser.</p>
     </div>
     <div>
-      <p>{% for s in rules.states %}<a href="{{ url(s.code + '/') }}">{{ s.short }}</a>{% if not loop.last %} · {% endif %}{% endfor %}<br><a href="{{ url('rules-by-state/') }}">Rules by state</a><br><a href="{{ url('portable-long-service-leave/') }}">Portable schemes</a><br><a href="{{ url('methods/') }}">How we check</a><br><a href="{{ url('about/') }}">About</a> · <a href="{{ url('corrections/') }}">Corrections</a> · <a href="{{ url('privacy/') }}">Privacy</a></p>
+      <p>{% for s in rules.states %}<a href="{{ url(s.code + '/') }}">{{ s.short }}</a>{% if not loop.last %} · {% endif %}{% endfor %}<br><a href="{{ url('rules-by-state/') }}">Rules by state</a><br><a href="{{ url('portable-long-service-leave/') }}">Portable schemes</a><br><a href="{{ url('methods/') }}">How we check</a><br><a href="{{ url('add-to-your-site/') }}">Add the checker to your site</a><br><a href="{{ url('about/') }}">About</a> · <a href="{{ url('corrections/') }}">Corrections</a> · <a href="{{ url('privacy/') }}">Privacy</a></p>
     </div>
     <div>
       <p>Rules checked against each state's official long service leave pages on {{ fmt_date(rules.verified_on) }}.</p>
