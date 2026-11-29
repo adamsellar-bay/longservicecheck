@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero hero-sm">
+  <div class="wrap">
+    <p class="crumbs"><a href="{{ url('') }}">Home</a> › <a href="{{ url('rules-by-state/') }}">Rules by state</a> › Resigning</p>
+    <h1>Do you get long service leave if you resign?</h1>
+    <p class="lede">After 10 years, yes, everywhere. Between 7 and 10 years it depends on where you work. Resign for no special reason after 7 years and you're owed long service leave in {{ pay7[:-1] | join(', ') }} and {{ pay7[-1] }}, but nothing in {{ nopay7[:-1] | join(', ') }} or {{ nopay7[-1] }}.</p>
+  </div>
+</section>
+<div class="wrap block">
+  <div class="table-scroll">
+  <table class="grid">
+    <thead><tr><th>State</th><th>Resign after 7 years</th><th>Resign after 10 years</th><th>Resign after 7 years for illness or a pressing reason</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <th scope="row"><a href="{{ url(r.s.code + '/') }}">{{ r.s.name }}</a></th>
+        {% for c in [r.r7, r.r10, r.p7] %}
+        <td>{% if c.ok %}{{ c.weeks }}, about {{ c.amount }}{% if c.check %} <span class="muted">(check)</span>{% endif %}{% else %}Nothing{% endif %}</td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted">Example: started 2 March 2015, $1,500 a week before tax, no leave taken, last day exactly 7 or 10 years later. "Check" means part of the amount depends on details the regulator can confirm. Amounts are gross. Rules checked {{ fmt_date(rules.verified_on) }}. Free to quote or republish with a link to this page.</p>
+  <div class="prose">
+    <h2>Why it differs so much</h2>
+    <p>Each state has its own long service leave Act. Victoria, WA and SA pay what you've built up from 7 years whatever the reason you leave (only serious misconduct rules it out in WA and SA). The ACT pays from 7 years too. NSW, Queensland, Tasmania and the NT only pay before 10 years if you left for a reason the Act lists, such as illness, a pressing family need or redundancy.</p>
+    <h2>Before you resign</h2>
+    <ul>
+      <li>Check your exact service dates. A few weeks can move you over a threshold.</li>
+      <li>If you're leaving because of illness, caring duties or another pressing reason, say so in your resignation letter and keep evidence. In some states it's the difference between something and nothing.</li>
+      <li>Run your own numbers in the <a href="{{ url('') }}">payout checker</a>. It also writes the letter to your employer if the amount looks short.</li>
+    </ul>
+    <h2>Questions</h2>
+    {% for q in faq %}<details><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>{% endfor %}
+    <h2>Sources</h2>
+    <ul class="sources">{% for s in rules.states %}{% for src in s.sources %}<li><a href="{{ src.url }}">{{ src.label }}</a></li>{% endfor %}{% endfor %}</ul>
+  </div>
+</div>
+{% endblock %}

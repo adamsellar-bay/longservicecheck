@@ -214,6 +214,29 @@ def main():
                                                    description="Long service leave in every Australian state and territory side by side: entitlement, when it's paid out if you leave, and who enforces it."),
            jsonld=[{"@context": "https://schema.org", "@graph": [org, crumbs([("Home", ""), ("Rules by state", "rules-by-state/")])]}])
 
+    # ---------- resign finding ----------
+    def resign_row(st):
+        def calc(yrs, reason):
+            r = E.check(st, {"start": "2015-03-02", "last": f"{2015 + yrs}-03-01", "reason": reason, "pay": 1500})
+            if r["status"] != "owed":
+                return {"ok": False}
+            return {"ok": True, "weeks": wk(r["weeks"]), "amount": f"${round(r['weeks'] * 1500):,}", "check": bool(r.get("check")) or bool(r.get("maybe"))}
+        return {"s": st, "r7": calc(7, "resigned"), "r10": calc(10, "resigned"), "p7": calc(7, "resigned_pressing")}
+    rrows = [resign_row(st) for st in rules["states"]]
+    pay7 = [the(x["s"]) for x in rrows if x["r7"]["ok"]]
+    nopay7 = [the(x["s"]) for x in rrows if not x["r7"]["ok"]]
+    rfaq = [
+        {"q": "Do you get long service leave if you resign?", "a": f"After 10 years, yes, in every state and territory. Between 7 and 10 years it depends on the state: a plain resignation is paid pro rata in {', '.join(pay7[:-1])} and {pay7[-1]}, but not in {', '.join(nopay7[:-1])} or {nopay7[-1]}, unless you resigned for a qualifying reason such as illness or a pressing family need."},
+        {"q": "Do you get pro rata long service leave if you resign after 7 years?", "a": f"Only in {', '.join(pay7[:-1])} and {pay7[-1]}. In {', '.join(nopay7[:-1])} and {nopay7[-1]} a resignation for no special reason before 10 years gets nothing."},
+        {"q": "What counts as a pressing reason for resigning?", "a": "Each Act words it differently, but illness, incapacity and a domestic or other pressing necessity (such as caring for a family member or moving for a partner's job) are the usual examples. Keep evidence of the reason, and say it in your resignation letter."},
+    ]
+    render("resign.html", "resign-long-service-leave/", Page(path="resign-long-service-leave/",
+           title="Long service leave if you resign: every state compared",
+           description=f"Resign after 7 years: long service leave is paid in {', '.join(pay7[:-1])} and {pay7[-1]}, but not in {', '.join(nopay7[:-1])} or {nopay7[-1]}.",
+           og_type="article"),
+           jsonld=[{"@context": "https://schema.org", "@graph": [org, faq_ld(rfaq), crumbs([("Home", ""), ("Rules by state", "rules-by-state/"), ("Resigning", "resign-long-service-leave/")])]}],
+           rows=rrows, pay7=pay7, nopay7=nopay7, faq=rfaq)
+
     pfaq = [
         {"q": "What is portable long service leave?", "a": "In some industries, long service leave builds up across every employer you work for in that industry, not just one. A government-backed scheme records your service and pays the leave, funded by employer levies."},
         {"q": "Which industries have portable long service leave?", "a": "Building and construction has a scheme in every state and territory. Some states also cover contract cleaning, community services and security. Check the scheme in your state."},
@@ -240,7 +263,7 @@ def main():
              "## Long service leave by state", ""]
     for s in rules["states"]:
         lines.append(f"- [{s['name']}]({domain}/{s['code']}/): {s['full']['text']}. Paid out on leaving: {payout_short(s, reasons).lower()}. {s['payout_text'][1]} Enforced by {s['regulator']['name']}. Law: {s['act']}.")
-    lines += ["", "## Pages", "", f"- [Rules by state]({domain}/rules-by-state/)", f"- [Portable long service leave]({domain}/portable-long-service-leave/)", f"- [How we check]({domain}/methods/)", f"- [Rules as JSON]({domain}/data/rules.json)", ""]
+    lines += ["", "## Pages", "", f"- [Rules by state]({domain}/rules-by-state/)", f"- [Do you get long service leave if you resign? Every state]({domain}/resign-long-service-leave/)", f"- [Portable long service leave]({domain}/portable-long-service-leave/)", f"- [How we check]({domain}/methods/)", f"- [Rules as JSON]({domain}/data/rules.json)", ""]
     (out / "llms.txt").write_text("\n".join(lines))
     (out / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/static/*\n  Cache-Control: public, max-age=86400\n")
     if site.get("indexnow_key"):
