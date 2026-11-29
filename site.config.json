@@ -5,6 +5,6 @@
   "locale": "en-AU",
   "contact_email": "hello@longservicecheck.com.au",
   "corrections_email": "corrections@longservicecheck.com.au",
-  "analytics": {"cloudflare_web_analytics_token": ""},
+  "analytics": {"cloudflare_web_analytics_token": "ae2312b4555547b8b1f4b0fd0fcc55f9"},
   "indexnow_key": "a6bb734aab7e4cb312f88e8a8f29e0eb"
 }
