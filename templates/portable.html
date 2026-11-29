@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero hero-sm">
+  <div class="wrap">
+    <p class="crumbs"><a href="{{ url('') }}">Home</a> › Portable schemes</p>
+    <h1>Portable long service leave</h1>
+    <p class="lede">In some industries your long service leave follows you from employer to employer. Here's who runs each scheme and which industries are covered.</p>
+  </div>
+</section>
+<div class="wrap block">
+  <div class="table-scroll">
+  <table class="grid">
+    <thead><tr><th>State</th><th>Industries</th><th>Scheme</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">NSW</th><td>Building and construction; contract cleaning</td><td><a href="https://www.longservice.nsw.gov.au">Long Service Corporation</a> (13 14 41)</td></tr>
+      <tr><th scope="row">Victoria</th><td>Building and construction</td><td>LeavePlus</td></tr>
+      <tr><th scope="row">Victoria</th><td>Community services; contract cleaning; security</td><td><a href="https://www.vic.gov.au/portable-long-service">Portable Long Service Authority</a> (1800 517 158)</td></tr>
+      <tr><th scope="row">Queensland</th><td>Building and construction; contract cleaning; community services</td><td><a href="https://www.qleave.qld.gov.au">QLeave</a></td></tr>
+      <tr><th scope="row">WA</th><td>Building and construction</td><td><a href="https://www.wa.gov.au/organisation/myleave-construction-long-service-board-wa/myleave-worker-information-page">MyLeave</a></td></tr>
+      <tr><th scope="row">SA</th><td>Building and construction; community services (2025 regulations)</td><td>SA Portable Long Service Leave</td></tr>
+      <tr><th scope="row">Tasmania</th><td>Building and construction</td><td>TasBuild</td></tr>
+      <tr><th scope="row">ACT</th><td>Building and construction; contract cleaning; community services; security</td><td><a href="https://actleave.act.gov.au">ACT Leave</a></td></tr>
+      <tr><th scope="row">NT</th><td>Building and construction</td><td><a href="https://ntbuild.com.au">NT Build</a></td></tr>
+      <tr><th scope="row">NT</th><td>Community services (legislated 2024)</td><td><a href="https://nt.gov.au/employ/for-employees-in-nt/holidays-and-leave/portable-long-service-leave-scheme">NT Government</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose">
+    <h2>How portable schemes differ</h2>
+    <ul>
+      <li>Service is counted across the industry, so changing employers doesn't reset it. Your employer reports your service and pays a levy to the scheme.</li>
+      <li>The scheme pays your leave, not your employer, and its own rules set when you qualify and how much you get.</li>
+      <li>Your service is recorded in days or quarters, not years with one employer. Check your record with the scheme regularly: missing service is the most common problem.</li>
+    </ul>
+    <p>If you're not in a portable scheme, your state's Act applies. <a href="{{ url('') }}">Check your payout</a> or see <a href="{{ url('rules-by-state/') }}">the rules by state</a>.</p>
+    <h2>Questions</h2>
+    {% for q in faq %}<details><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>{% endfor %}
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li><a href="https://www.fairwork.gov.au/leave/long-service-leave">Fair Work Ombudsman: Long service leave (portable schemes by state)</a></li>
+      <li><a href="https://www.vic.gov.au/how-portable-long-service-works">Victorian Government: How the Portable Long Service Benefits Scheme works</a></li>
+      <li><a href="https://www.qleave.qld.gov.au/about-us/our-organisation">QLeave: Our organisation</a></li>
+      <li><a href="https://safework.sa.gov.au/__data/assets/pdf_file/0007/1153195/Portable-Long-Service-Leave-Regulations-2025-Summary-Paper.pdf">SafeWork SA: Portable Long Service Leave Regulations 2025 summary</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,613 @@
+{
+ "verified_on": "2026-11-29",
+ "review_every_days": 90,
+ "reasons": [
+  {
+   "code": "resigned",
+   "label": "I resigned (no special reason)"
+  },
+  {
+   "code": "resigned_pressing",
+   "label": "I resigned because of illness, incapacity, or a domestic or other pressing necessity"
+  },
+  {
+   "code": "retired",
+   "label": "I retired at or after retirement age"
+  },
+  {
+   "code": "redundant",
+   "label": "I was made redundant, or my job ended for reasons that weren't about me"
+  },
+  {
+   "code": "dismissed_other",
+   "label": "I was dismissed for performance, capacity or conduct (not serious misconduct)"
+  },
+  {
+   "code": "dismissed_serious",
+   "label": "I was dismissed for serious misconduct"
+  }
+ ],
+ "states": [
+  {
+   "code": "nsw",
+   "name": "New South Wales",
+   "short": "NSW",
+   "act": "Long Service Leave Act 1955 (NSW)",
+   "full": {
+    "years": 10,
+    "weeks": 8.6667,
+    "text": "8.67 weeks (2 months) after 10 years, then 4.33 weeks (1 month) for each further 5 years"
+   },
+   "calc": {
+    "method": "linear",
+    "rate": 0.8666667
+   },
+   "payout": [
+    {
+     "from": 5,
+     "to": 10,
+     "reasons": [
+      "resigned_pressing",
+      "redundant",
+      "dismissed_other"
+     ]
+    },
+    {
+     "from": 10,
+     "to": null,
+     "reasons": "any"
+    }
+   ],
+   "headline": "8.67 weeks after 10 years. Paid out on leaving for any reason after 10 years, or from 5 years in some cases",
+   "payout_text": [
+    "Under 5 years: nothing is payable.",
+    "5 to under 10 years: pro rata is payable if your employer ends your employment for any reason other than serious and wilful misconduct, if you resign because of illness, incapacity, or a domestic or other pressing necessity, or if you die.",
+    "10 years or more: pro rata is payable however your employment ends."
+   ],
+   "reason_notes": {
+    "resigned_pressing": "You may need to show your employer the reason was genuine and was why you resigned. NSW's law doesn't define 'domestic or other pressing necessity'.",
+    "retired": "Retiring isn't a listed reason in NSW between 5 and 10 years. If you retired because of illness or incapacity, choose that option instead."
+   },
+   "service": [
+    "Agreed unpaid leave doesn't break your service, but it doesn't count towards it, so your milestones move back by the time you were away.",
+    "Unpaid leave for illness or injury counts as service.",
+    "Unpaid parental leave doesn't count as service unless your contract says it does.",
+    "Casuals are covered. Whether a casual's service is continuous is assessed case by case: how regular the shifts were, how long the gaps were and why."
+   ],
+   "pay": [
+    "Most workers, including casuals and part-timers paid an hourly rate, are paid at their 'ordinary remuneration': the higher of their pay at the time, or their average weekly ordinary pay over the previous five years.",
+    "Commission-only and piece-rate workers use their average weekly wage over the previous 12 months or five years, whichever is higher.",
+    "Casual loading is included. Shift, overtime and penalty rates are not.",
+    "Bonuses can be included if they meet the Act's definition (updated guidance from 1 March 2026)."
+   ],
+   "change": "NSW Industrial Relations issued updated guidance on 1 March 2026. It clarifies continuous service for casuals, when bonuses count, and recommends that all service over 15 years is recognised, not just completed years.",
+   "cash_out": "Long service leave can't be cashed out in NSW while you're still employed. Untaken leave must be paid when your employment ends.",
+   "regulator": {
+    "name": "NSW Industrial Relations",
+    "phone": "131 628",
+    "url": "https://www.nsw.gov.au/employment/rights-responsibilities/leave/long-service-leave",
+    "how": "Call 131 628 or lodge a complaint online through the NSW Industrial Relations long service leave page."
+   },
+   "portable": "Building and construction and contract cleaning workers may be covered by portable schemes run by the Long Service Corporation (13 14 41) instead.",
+   "sources": [
+    {
+     "label": "NSW Government: Long service leave",
+     "url": "https://www.nsw.gov.au/employment/rights-responsibilities/leave/long-service-leave"
+    },
+    {
+     "label": "NSW Government: Updated long service leave guidance (from 1 March 2026)",
+     "url": "https://www.nsw.gov.au/employment/rights-responsibilities/leave/long-service-leave/long-service-leave-guidance"
+    }
+   ]
+  },
+  {
+   "code": "vic",
+   "name": "Victoria",
+   "short": "Victoria",
+   "act": "Long Service Leave Act 2018 (Vic)",
+   "full": {
+    "years": 7,
+    "weeks": 6.0667,
+    "text": "1 week for every 60 weeks of continuous employment (about 6.07 weeks at 7 years and 8.67 weeks at 10)"
+   },
+   "calc": {
+    "method": "per60",
+    "rate": 0.0166667
+   },
+   "payout": [
+    {
+     "from": 7,
+     "to": null,
+     "reasons": "any"
+    }
+   ],
+   "headline": "1 week for every 60 weeks of service. Paid out on leaving for any reason after 7 years",
+   "payout_text": [
+    "Under 7 years: nothing is payable.",
+    "7 years or more: your full accrued, untaken leave is paid when your employment ends, whether you resign, are dismissed, are made redundant or die.",
+    "Your employer must pay it when your employment ends. Not paying the full amount is an offence for each day it continues."
+   ],
+   "reason_notes": {},
+   "service": [
+    "No unpaid leave breaks your service. Up to 52 weeks of unpaid leave, including unpaid parental leave, counts towards your leave. Longer periods only count if your contract or agreement says so.",
+    "Absences for illness or injury count as service (from 1 November 2018).",
+    "Casual and seasonal work is continuous if there's no gap of more than 12 weeks between engagements, with some exceptions (for example regular, systematic work with a reasonable expectation of more, or seasonal gaps)."
+   ],
+   "pay": [
+    "You're paid your 'ordinary pay': your pay for your normal weekly hours at your ordinary rate when your employment ends.",
+    "If your hours changed in the last two years, your hours are averaged over the last 52 weeks, the last 260 weeks (5 years) or your whole employment, whichever average is highest.",
+    "If your pay rate varies week to week, the rate is averaged the same way and the highest average is used.",
+    "Casual loading is included."
+   ],
+   "change": "",
+   "cash_out": "Cashing out leave while you're still employed is generally unlawful in Victoria. Untaken leave must be paid when employment ends.",
+   "regulator": {
+    "name": "Workforce Inspectorate Victoria",
+    "phone": "1800 287 287",
+    "url": "https://www.vic.gov.au/long-service-leave-make-enquiry-or-report",
+    "how": "Report it online or call 1800 287 287. To recover an amount under $20,000 yourself, you can claim in the Industrial Division of the Magistrates' Court after sending your employer a letter of demand."
+   },
+   "portable": "Construction workers (LeavePlus) and community services, contract cleaning and security workers (the Portable Long Service Authority) may be covered by portable schemes instead.",
+   "sources": [
+    {
+     "label": "Victorian Government: Long service leave",
+     "url": "https://www.vic.gov.au/long-service-leave"
+    },
+    {
+     "label": "Comprehensive Guide to the Victorian Long Service Leave Act 2018: calculating long service leave",
+     "url": "https://www.vic.gov.au/comprehensive-guide-victorian-long-service-leave-act-2018/calculating-long-service-leave"
+    },
+    {
+     "label": "Business Victoria: How is long service leave calculated?",
+     "url": "https://business.vic.gov.au/business-information/staff-and-hr/long-service-leave-victoria/how-is-long-service-leave-calculated"
+    }
+   ]
+  },
+  {
+   "code": "qld",
+   "name": "Queensland",
+   "short": "Queensland",
+   "act": "Industrial Relations Act 2016 (Qld)",
+   "full": {
+    "years": 10,
+    "weeks": 8.6667,
+    "text": "8.67 weeks after 10 years, a further 4.33 weeks after 15 years, then leave as it accrues"
+   },
+   "calc": {
+    "method": "linear",
+    "rate": 0.8666667
+   },
+   "payout": [
+    {
+     "from": 7,
+     "to": 10,
+     "reasons": [
+      "resigned_pressing",
+      "redundant"
+     ],
+     "maybe": [
+      "dismissed_other"
+     ]
+    },
+    {
+     "from": 10,
+     "to": null,
+     "reasons": "any"
+    }
+   ],
+   "headline": "8.67 weeks after 10 years. Paid out on leaving for any reason after 10 years, or from 7 years in some cases",
+   "payout_text": [
+    "Under 7 years: nothing is payable.",
+    "7 to under 10 years: pro rata is payable only if you die, you resign because of illness or a domestic or other pressing necessity, your employer dismisses you because of illness, your employer dismisses you for a reason other than your conduct, capacity or performance (such as redundancy), or you're unfairly dismissed.",
+    "10 years or more: pro rata is paid on your full period of service, however your employment ends."
+   ],
+   "reason_notes": {
+    "dismissed_other": "Between 7 and 10 years, a dismissal for conduct, capacity or performance only gets pro rata if the dismissal was because of illness (including injury or incapacity) or was unfair.",
+    "retired": "Retiring isn't a listed reason in Queensland between 7 and 10 years. If you retired because of illness, choose that option instead."
+   },
+   "service": [
+    "Unpaid leave may not break your service, but it doesn't count as service, so your anniversary dates move back.",
+    "Casuals' continuous service counts, but a gap of more than 3 months between contracts can end it."
+   ],
+   "pay": [
+    "Leave is paid at your current ordinary rate, excluding overtime. If you're paid above the award, the higher rate applies.",
+    "Casuals are paid at the loaded casual hourly rate.",
+    "No leave loading is payable on long service leave.",
+    "For commission, the default is total commission in the year before the leave, divided by 52.179, times the weeks of leave."
+   ],
+   "change": "",
+   "cash_out": "Queensland allows cashing out only in limited cases. Untaken leave is paid when employment ends if you qualify for it.",
+   "regulator": {
+    "name": "Office of Industrial Relations (Queensland)",
+    "phone": "(07) 3406 9999",
+    "url": "https://www.business.qld.gov.au/running-business/employing/legal-obligations/long-service-leave/entitlements",
+    "how": "Submit a long service leave claim form through Business Queensland's online services, or call the Industrial Relations infoline on (07) 3406 9999."
+   },
+   "portable": "Building and construction, contract cleaning and community services workers may be covered by QLeave's portable scheme instead.",
+   "sources": [
+    {
+     "label": "Business Queensland: Long service leave entitlements and continuous service",
+     "url": "https://www.business.qld.gov.au/running-business/employing/legal-obligations/long-service-leave/entitlements"
+    },
+    {
+     "label": "Business Queensland: Calculating long service leave",
+     "url": "https://www.business.qld.gov.au/running-business/employing/legal-obligations/long-service-leave/calculating"
+    }
+   ]
+  },
+  {
+   "code": "wa",
+   "name": "Western Australia",
+   "short": "WA",
+   "act": "Long Service Leave Act 1958 (WA)",
+   "full": {
+    "years": 10,
+    "weeks": 8.6667,
+    "text": "8.67 weeks after each 10 years of continuous employment"
+   },
+   "calc": {
+    "method": "linear",
+    "rate": 0.8666667
+   },
+   "payout": [
+    {
+     "from": 7,
+     "to": null,
+     "reasons": [
+      "resigned",
+      "resigned_pressing",
+      "retired",
+      "redundant",
+      "dismissed_other"
+     ],
+     "else_method": "blocks",
+     "else_from": 10
+    }
+   ],
+   "blocks": {
+    "first_years": 10,
+    "first_weeks": 8.6667,
+    "every_years": 10,
+    "every_weeks": 8.6667
+   },
+   "headline": "8.67 weeks after 10 years. Pro rata paid on leaving after 7 years, including when you resign",
+   "payout_text": [
+    "Under 7 years: nothing is payable.",
+    "7 years or more: pro rata is paid when your employment ends by resignation, dismissal, redundancy or death.",
+    "Dismissed for serious misconduct: no pro rata. You're only paid any part of your last full entitlement you haven't taken."
+   ],
+   "reason_notes": {
+    "dismissed_serious": "Whether a dismissal was genuinely for serious misconduct depends on the facts. If you dispute it, contact Wageline."
+   },
+   "service": [
+    "The continuous employment rules changed on 20 June 2022. Unpaid parental leave doesn't break service but extends the time until you reach the next entitlement.",
+    "Casual and seasonal employees are covered and get leave once they reach the required period of continuous employment."
+   ],
+   "pay": [
+    "You're paid your 'ordinary pay': your normal weekly hours at your ordinary time rate when the leave is paid.",
+    "Casual loading is included.",
+    "Piece-rate, commission and bonus workers are paid their average weekly rate over the previous 365 days."
+   ],
+   "change": "Changes to the Act started on 20 June 2022, including new continuous employment rules for entitlements that fully accrue after that date.",
+   "cash_out": "Untaken leave you qualify for is paid when your employment ends.",
+   "regulator": {
+    "name": "Private Sector Labour Relations (Wageline)",
+    "phone": "1300 655 266",
+    "url": "https://www.wa.gov.au/organisation/private-sector-labour-relations/long-service-leave-underpayments",
+    "how": "Call Wageline on 1300 655 266, raise it with your employer in writing, then lodge an underpayment complaint with Private Sector Labour Relations. This covers national system employees for long service leave too."
+   },
+   "portable": "Construction workers may be covered by the MyLeave portable scheme instead.",
+   "sources": [
+    {
+     "label": "WA Government: Long service leave when employment ends",
+     "url": "https://www.wa.gov.au/organisation/private-sector-labour-relations/long-service-leave-when-employment-ends"
+    },
+    {
+     "label": "WA Government: Payment for long service leave",
+     "url": "https://www.wa.gov.au/organisation/private-sector-labour-relations/payment-long-service-leave"
+    },
+    {
+     "label": "WA Government: Long service leave underpayments",
+     "url": "https://www.wa.gov.au/organisation/private-sector-labour-relations/long-service-leave-underpayments"
+    }
+   ]
+  },
+  {
+   "code": "sa",
+   "name": "South Australia",
+   "short": "SA",
+   "act": "Long Service Leave Act 1987 (SA)",
+   "full": {
+    "years": 10,
+    "weeks": 13,
+    "text": "13 weeks after 10 years, then 1.3 weeks for each further completed year"
+   },
+   "calc": {
+    "method": "completed",
+    "rate": 1.3
+   },
+   "payout": [
+    {
+     "from": 7,
+     "to": 10,
+     "reasons": [
+      "resigned",
+      "resigned_pressing",
+      "retired",
+      "redundant",
+      "dismissed_other"
+     ]
+    },
+    {
+     "from": 10,
+     "to": null,
+     "reasons": "any"
+    }
+   ],
+   "headline": "13 weeks after 10 years. Pro rata of 1.3 weeks per completed year paid on leaving after 7 years",
+   "payout_text": [
+    "Under 7 years: nothing is payable.",
+    "7 to under 10 years: pro rata of 1.3 weeks for each completed year of service is paid when you leave, unless you're dismissed for serious and wilful misconduct.",
+    "10 years or more: your 13 weeks plus 1.3 weeks for each further completed year, less any leave taken."
+   ],
+   "reason_notes": {
+    "resigned": "Pro rata is counted in completed years only. Leaving at 8 years and 11 months is paid as 8 years."
+   },
+   "service": [
+    "Unpaid leave (other than sick leave) doesn't count, so it has to be made up before you reach 7 or 10 years.",
+    "Casuals are covered on the same terms as full-time and part-time workers."
+   ],
+   "pay": [
+    "Full-time: your ordinary weekly rate at the time, excluding penalty rates and overtime.",
+    "Part-time, casual and varying hours: your average weekly hours over the previous 3 years (156 weeks), times your current hourly rate.",
+    "Commission and sales-based workers are covered too, with their own calculation."
+   ],
+   "change": "",
+   "cash_out": "With your employer's agreement you can cash out leave after 10 years. Untaken leave is paid when employment ends.",
+   "regulator": {
+    "name": "SafeWork SA",
+    "phone": "1300 365 255",
+    "url": "https://safework.sa.gov.au/workers/wages-and-conditions/long-service-leave/resolving-disputes",
+    "how": "Try to resolve it with your employer first. Then submit a long service leave claim form to SafeWork SA (help centre 1300 365 255). An inspector can require your employer's records."
+   },
+   "portable": "Construction workers may be covered by SA's portable scheme, and community services workers by a portable scheme under 2025 regulations.",
+   "sources": [
+    {
+     "label": "SafeWork SA: Accruing long service leave",
+     "url": "https://safework.sa.gov.au/workers/wages-and-conditions/long-service-leave/accruing-leave"
+    },
+    {
+     "label": "SafeWork SA: Long service leave FAQs",
+     "url": "https://safework.sa.gov.au/workers/wages-and-conditions/long-service-leave/long-service-leave-faqs"
+    },
+    {
+     "label": "SafeWork SA: Calculating leave for casual workers",
+     "url": "https://safework.sa.gov.au/workers/wages-and-conditions/long-service-leave/calculating-long-service-leave/calculating-leave-casual-workers"
+    },
+    {
+     "label": "SafeWork SA: Resolving disputes",
+     "url": "https://safework.sa.gov.au/workers/wages-and-conditions/long-service-leave/resolving-disputes"
+    }
+   ]
+  },
+  {
+   "code": "tas",
+   "name": "Tasmania",
+   "short": "Tasmania",
+   "act": "Long Service Leave Act 1976 (Tas)",
+   "full": {
+    "years": 10,
+    "weeks": 8.6667,
+    "text": "8.67 weeks after 10 years, then 4.33 weeks for each further 5 years"
+   },
+   "calc": {
+    "method": "linear",
+    "rate": 0.8666667
+   },
+   "payout": [
+    {
+     "from": 7,
+     "to": 10,
+     "reasons": [
+      "resigned_pressing",
+      "retired",
+      "redundant",
+      "dismissed_other"
+     ]
+    },
+    {
+     "from": 10,
+     "to": null,
+     "reasons": [
+      "resigned_pressing",
+      "retired",
+      "redundant",
+      "dismissed_other"
+     ],
+     "else_method": "blocks",
+     "else_from": 10,
+     "else_check": true
+    }
+   ],
+   "blocks": {
+    "first_years": 10,
+    "first_weeks": 8.6667,
+    "every_years": 5,
+    "every_weeks": 4.3333
+   },
+   "headline": "8.67 weeks after 10 years. Pro rata from 7 years only in set circumstances",
+   "payout_text": [
+    "Under 7 years: nothing is payable.",
+    "7 to under 10 years: pro rata is payable only if you reach retirement age, die, are dismissed for any reason other than serious and wilful misconduct, or resign because of illness, incapacity or a domestic or other pressing necessity that justified leaving.",
+    "Pro rata is your service in years (including part years) divided by 10, times 8.67 weeks."
+   ],
+   "reason_notes": {
+    "retired": "WorkSafe Tasmania describes retirement age under this Act as 60 for women and 65 for men.",
+    "resigned_pressing": "Give your employer supporting evidence before you leave. If you can't agree, the Tasmanian Industrial Commission decides."
+   },
+   "service": [
+    "Casual and part-time employees are covered once they have the required continuous employment."
+   ],
+   "pay": [
+    "Leave is paid at your ordinary pay. Contact WorkSafe Tasmania if your hours or pay varied."
+   ],
+   "change": "",
+   "cash_out": "",
+   "regulator": {
+    "name": "WorkSafe Tasmania",
+    "phone": "",
+    "url": "https://worksafe.tas.gov.au/topics/laws-and-compliance/long-service-leave/long-service-leave-disputes-and-records",
+    "how": "Refer the dispute to WorkSafe Tasmania, which investigates and tries to resolve it. If it can't be resolved, it goes to the Tasmanian Industrial Commission."
+   },
+   "portable": "Building and construction workers may be covered by TasBuild's portable scheme instead.",
+   "check_note": "After 10 years in Tasmania, any full entitlement you haven't taken is owed. Whether the part-period since your last full entitlement is also paid depends on why you left, so this result shows the amount that's certain and the amount to check with WorkSafe Tasmania.",
+   "sources": [
+    {
+     "label": "WorkSafe Tasmania: Long service leave",
+     "url": "https://www.worksafe.tas.gov.au/topics/laws-and-compliance/long-service-leave"
+    },
+    {
+     "label": "WorkSafe Tasmania: Pro rata long service leave",
+     "url": "https://worksafe.tas.gov.au/topics/laws-and-compliance/long-service-leave/pro-rata-long-service-leave"
+    },
+    {
+     "label": "WorkSafe Tasmania: Long service leave disputes and records",
+     "url": "https://worksafe.tas.gov.au/topics/laws-and-compliance/long-service-leave/long-service-leave-disputes-and-records"
+    }
+   ]
+  },
+  {
+   "code": "act",
+   "name": "Australian Capital Territory",
+   "short": "ACT",
+   "act": "Long Service Leave Act 1976 (ACT)",
+   "full": {
+    "years": 7,
+    "weeks": 6.0667,
+    "text": "6.07 weeks after 7 years, then 1/5 of a month for each further year"
+   },
+   "calc": {
+    "method": "linear",
+    "rate": 0.8666667
+   },
+   "payout": [
+    {
+     "from": 5,
+     "to": 7,
+     "reasons": [
+      "resigned_pressing",
+      "retired",
+      "redundant",
+      "dismissed_other"
+     ]
+    },
+    {
+     "from": 7,
+     "to": null,
+     "reasons": "any",
+     "check": true
+    }
+   ],
+   "headline": "6.07 weeks after 7 years. Pro rata from 5 years in set circumstances",
+   "payout_text": [
+    "Under 5 years: nothing is payable.",
+    "5 to under 7 years: pro rata is payable for each completed year and month if you resign because of illness, incapacity, or a domestic or other pressing necessity that justified leaving, retire at or after the minimum retiring age, die, or your employer ends your employment for a reason other than serious and wilful misconduct.",
+    "7 years or more: you've qualified for leave, which accrues at about 0.87 weeks a year."
+   ],
+   "reason_notes": {},
+   "service": [
+    "Periods of annual leave, long service leave, and up to 2 weeks a year of leave for illness or injury count as service."
+   ],
+   "pay": [
+    "Leave is paid at your ordinary pay, which doesn't include overtime, penalty rates or allowances paid under an award or agreement."
+   ],
+   "change": "",
+   "cash_out": "",
+   "regulator": {
+    "name": "WorkSafe ACT",
+    "phone": "(02) 6207 3000",
+    "url": "https://worksafe.act.gov.au/laws-and-compliance/long-service-leave/guidance-material",
+    "how": "Contact WorkSafe ACT on (02) 6207 3000. Its authorised officers enforce the Act and can require your employer's records."
+   },
+   "portable": "Building and construction, contract cleaning, community services and security workers may be covered by ACT Leave's portable schemes instead.",
+   "check_note": "After 7 years in the ACT, check how your employer worked out any period after your last full year: the Act has separate rules for it, so confirm the exact figure with WorkSafe ACT if it's lower than this result.",
+   "sources": [
+    {
+     "label": "WorkSafe ACT: Long service leave guidance material",
+     "url": "https://worksafe.act.gov.au/laws-and-compliance/long-service-leave/guidance-material"
+    },
+    {
+     "label": "WorkSafe ACT: Long service leave guidance note",
+     "url": "https://www.worksafe.act.gov.au/__data/assets/pdf_file/0007/1673962/Long-Service-Leave-Guidance-Note.pdf"
+    }
+   ]
+  },
+  {
+   "code": "nt",
+   "name": "Northern Territory",
+   "short": "NT",
+   "act": "Long Service Leave Act 1981 (NT)",
+   "full": {
+    "years": 10,
+    "weeks": 13,
+    "text": "13 weeks after 10 years, at 1.3 weeks for each year of employment"
+   },
+   "calc": {
+    "method": "completed",
+    "rate": 1.3
+   },
+   "payout": [
+    {
+     "from": 7,
+     "to": 10,
+     "reasons": [
+      "resigned_pressing",
+      "retired",
+      "redundant",
+      "dismissed_other"
+     ]
+    },
+    {
+     "from": 10,
+     "to": null,
+     "reasons": "any"
+    }
+   ],
+   "headline": "13 weeks after 10 years. Pro rata from 7 years only in set circumstances",
+   "payout_text": [
+    "Under 7 years: nothing is payable.",
+    "7 to under 10 years: pro rata is paid out only if you've reached retirement age, your employer ends your employment for a reason other than serious misconduct (for example redundancy), or you resign because you can't work due to illness, incapacity, or a domestic or other pressing necessity.",
+    "10 years or more: you're paid for each completed year of service, less any leave taken."
+   ],
+   "reason_notes": {
+    "resigned_pressing": "You may need to show the reason was genuine, was the real reason you left, and that any reasonable person in your position would have resigned.",
+    "retired": "Retirement age here means the age pension age set by Services Australia."
+   },
+   "service": [
+    "Casuals can qualify if their employment was continuous."
+   ],
+   "pay": [
+    "Leave is paid at your usual rate. It doesn't include overtime, penalties, or district and site allowances."
+   ],
+   "change": "",
+   "cash_out": "",
+   "regulator": {
+    "name": "NT Government (long service leave)",
+    "phone": "",
+    "url": "https://nt.gov.au/employ/for-employees-in-nt/long-service-leave",
+    "how": "The NT Government's long service leave page explains how disputes are handled under section 10 of the Act. If an award or agreement covers your leave, contact the Fair Work Ombudsman."
+   },
+   "portable": "Construction workers may be covered by NT Build's portable scheme, and a community services scheme has been legislated.",
+   "sources": [
+    {
+     "label": "NT Government: Long service leave",
+     "url": "https://nt.gov.au/employ/for-employees-in-nt/long-service-leave"
+    },
+    {
+     "label": "Long Service Leave Act 1981 (NT)",
+     "url": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11975"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero hero-sm"><div class="wrap"><h1>{{ page.h1 }}</h1></div></section>
+<div class="wrap block prose">
+{{ page.html | safe }}
+</div>
+{% endblock %}

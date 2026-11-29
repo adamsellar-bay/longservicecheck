@@ -1,0 +1,34 @@
+<section class="wrap checker-wrap" id="check">
+  <form class="card checker" id="lsl-form" novalidate>
+    <h2>{{ checker_title }}</h2>
+    <label>Where did you work?
+      <select name="state" required>
+        {% for s in rules.states %}<option value="{{ s.code }}"{% if preset == s.code %} selected{% endif %}>{{ s.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <div class="row2">
+      <label>First day with this employer<input type="date" name="start" required></label>
+      <label>Last day of your employment<input type="date" name="last" required></label>
+    </div>
+    <label>Why did your job end?
+      <select name="reason" required>
+        <option value="">Choose one</option>
+        {% for r in rules.reasons %}<option value="{{ r.code }}">{{ r.label }}</option>{% endfor %}
+      </select>
+    </label>
+    <div class="row2">
+      <label>Weekly ordinary pay ($) <span class="opt">(optional)</span><input type="number" name="pay" min="0" step="0.01" inputmode="decimal"></label>
+      <label>Amount you were paid for long service leave ($) <span class="opt">(optional)</span><input type="number" name="paid" min="0" step="0.01" inputmode="decimal"></label>
+    </div>
+    <div class="row2">
+      <label>Unpaid leave that doesn't count (weeks) <span class="opt">(optional)</span><input type="number" name="unpaid" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Long service leave already taken or paid (weeks) <span class="opt">(optional)</span><input type="number" name="taken" min="0" step="0.01" inputmode="decimal"></label>
+    </div>
+    <button class="btn" type="submit">See my result</button>
+    <p class="privacy-note">Nothing you enter leaves your browser. Weekly ordinary pay means your normal weekly hours at your ordinary rate, without overtime or penalties (casuals: include your loading).</p>
+  </form>
+  <div class="result card" id="lsl-result" aria-live="polite">
+    <h2>Your result</h2>
+    <p class="muted">Choose your state, your first and last days, and why your job ended. The result appears here.</p>
+  </div>
+</section>

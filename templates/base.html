@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="{{ page.og_type or 'website' }}">
+<meta property="og:site_name" content="{{ site.brand }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary">
+{% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+<meta name="theme-color" content="#1e2559">
+<link rel="icon" href="{{ url('favicon.svg') }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,800&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url('static/css/site.css') }}?v={{ build.version }}">
+{% for block in jsonld %}<script type="application/ld+json">{{ block | tojson }}</script>
+{% endfor %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="{{ url('') }}"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="5.5" width="20" height="18" rx="3" fill="none" stroke="#ff9a6b" stroke-width="2.4"/><path d="M4 11h20M9.5 3.5v4M18.5 3.5v4" stroke="#ff9a6b" stroke-width="2.4" stroke-linecap="round"/><path d="m9.6 17 2.8 2.8 5.8-5.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ site.brand }}</a>
+    <nav class="nav" aria-label="Main">
+      {% for n in nav %}<a href="{{ url(n.path) }}"{% if n.path == page.path %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor %}
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block body %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="wrap cols">
+    <div>
+      <p><b>{{ site.brand }}</b> is a free, independent check of long service leave owed when a job ends, for every Australian state and territory. No employer, payroll company or law firm pays us, and we don't collect your details: the checker runs in your browser.</p>
+    </div>
+    <div>
+      <p>{% for s in rules.states %}<a href="{{ url(s.code + '/') }}">{{ s.short }}</a>{% if not loop.last %} · {% endif %}{% endfor %}<br><a href="{{ url('rules-by-state/') }}">Rules by state</a><br><a href="{{ url('portable-long-service-leave/') }}">Portable schemes</a><br><a href="{{ url('methods/') }}">How we check</a><br><a href="{{ url('about/') }}">About</a> · <a href="{{ url('corrections/') }}">Corrections</a> · <a href="{{ url('privacy/') }}">Privacy</a></p>
+    </div>
+    <div>
+      <p>Rules checked against each state's official long service leave pages on {{ fmt_date(rules.verified_on) }}.</p>
+      <p>General information, not legal or financial advice. Your award, enterprise agreement or a portable scheme may give you different rules.</p>
+    </div>
+  </div>
+</footer>
+{% block scripts %}{% endblock %}
+{% if site.analytics.cloudflare_web_analytics_token %}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.analytics.cloudflare_web_analytics_token }}"}'></script>{% endif %}
+</body>
+</html>

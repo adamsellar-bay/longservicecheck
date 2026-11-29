@@ -1,0 +1,30 @@
+[
+ {
+  "path": "about/",
+  "title": "About {brand}: who we are and how we're funded",
+  "h1": "About {brand}",
+  "description": "{brand} is a free, independent long service leave checker for Australian workers. No employer pays us and we don't collect your details.",
+  "html": "<p>{brand} checks the long service leave you're owed when a job ends, against the law in your state or territory. It answers three questions: are you owed anything, roughly how much, and what to do if your payout was short.</p><h2>Independent</h2><p>No employer, payroll company, union or law firm pays us. We don't sell leads and we don't collect your details: the checker runs entirely in your browser.</p><h2>Where the rules come from</h2><p>Every rule links to the official government page it comes from. We re-check them at least every 90 days and whenever a state announces a change. They were last checked on {verified}. See <a href=\"/methods/\">how we check</a>.</p><h2>Not legal advice</h2><p>This is general information. Your award, enterprise agreement or a portable scheme may give you different rules. For a dispute, contact your state's regulator; each state page lists it.</p><h2>Contact</h2><p><a href=\"mailto:{contact}\">{contact}</a></p>"
+ },
+ {
+  "path": "methods/",
+  "title": "How {brand} works out long service leave",
+  "h1": "How we work out what you're owed",
+  "description": "The rules, service counting and sources behind the {brand} payout checker, and what it can't tell you. The rules data is free to download as JSON.",
+  "html": "<h2>Counting your service</h2><ol><li>Service runs from your first day to your last day, inclusive.</li><li>Unpaid leave you enter is taken off by moving your start date later, which is how regulators describe milestones moving back. Only enter unpaid leave your state doesn't count (see your state's page).</li><li>Years are counted by anniversaries. Part years are the fraction of the year since your last anniversary. A start on 29 February uses 28 February in non-leap years.</li></ol><h2>Working out the weeks</h2><ul><li><b>NSW, Queensland, WA, Tasmania and the ACT:</b> about 0.8667 weeks per year of service, including part years (8.6667 weeks for 10 years, 6.0667 for 7).</li><li><b>Victoria:</b> 1 week for every 60 weeks of service (days of service ÷ 7 ÷ 60).</li><li><b>SA and the NT:</b> 1.3 weeks for each completed year. Part years don't count.</li></ul><p>Whether anything is payable depends on your length of service and why your job ended. Each state's page lists the reasons, and the checker applies them. Leave you've already taken is subtracted. If you enter your weekly ordinary pay, the weeks are multiplied by it.</p><h2>Where the answer is less certain</h2><ul><li><b>Queensland, 7 to 10 years, dismissed for conduct, capacity or performance:</b> payable only if the dismissal was because of illness or was unfair, so we show it as 'may be owed'.</li><li><b>Tasmania after 10 years without a set reason:</b> we show the full entitlements you haven't taken as certain, and the part-period since as an amount to check.</li><li><b>ACT after 7 years:</b> the Act has separate rules for the period after your last full year, so confirm a lower figure with WorkSafe ACT.</li><li><b>Pressing necessity:</b> whether a reason qualifies depends on the facts, and you may need evidence.</li></ul><h2>What it doesn't cover</h2><p>Awards, enterprise agreements and pre-modern awards that set their own long service leave; portable schemes; public servants; mining employees in Tasmania; payments on death; and the exact weekly rate where your pay or hours varied (each state page explains the averaging rule, but you supply the figure).</p><h2>Sources and data</h2><p>Each state page lists its sources. The full rule set is free to reuse: <a href=\"/data/rules.json\">rules.json</a>. Last checked {verified}.</p><h2>Tests</h2><p>Every build runs the maths against the regulators' own worked examples (Queensland's 12 years = 10.4 weeks, SA's 8½ years = 10.4 weeks, Tasmania's 9 years = 7.8 weeks, and more) and checks that the browser and the page builder give identical answers on thousands of cases. If a test fails, the site doesn't update.</p>"
+ },
+ {
+  "path": "privacy/",
+  "title": "Privacy | {brand}",
+  "h1": "Privacy",
+  "description": "{brand} doesn't collect your details. The checker runs in your browser, and we use cookie-free Cloudflare Web Analytics only to count page views.",
+  "html": "<p>The checker runs in your browser. The dates and amounts you enter, and the letter it writes, are never sent to us or stored.</p><p>We count visits with Cloudflare Web Analytics, which doesn't use cookies or track you across sites. If you email us, we use your email only to reply.</p><p>Questions: <a href=\"mailto:{contact}\">{contact}</a></p>"
+ },
+ {
+  "path": "corrections/",
+  "title": "Corrections | {brand}",
+  "h1": "Corrections",
+  "description": "Found a long service leave rule on {brand} that doesn't match the official source? Tell us and we'll check it against the regulator and fix it.",
+  "html": "<p>If a rule here doesn't match what your state's regulator says, the regulator is right and we want to know. Email <a href=\"mailto:{corrections}\">{corrections}</a> with the page and the official source.</p><p>We check every report against the official source and record significant fixes here with the date.</p><h2>Changes</h2><p>None yet. Rules last checked {verified}.</p>"
+ }
+]

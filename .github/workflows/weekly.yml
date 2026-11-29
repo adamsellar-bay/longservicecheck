@@ -1,0 +1,42 @@
+# Weekly: validate rules, test the payout maths, build and audit as a gate, then touch last_run.txt so
+# Cloudflare Pages rebuilds (titles carry the year; "verified" ages show). Opens an issue if rules need re-checking.
+name: weekly-check
+on:
+  schedule:
+    - cron: "37 15 * * 0"   # Monday 01:37 AEST
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -r requirements.txt
+      - id: rules
+        run: |
+          python3 scripts/check_rules.py | tee rules.log
+          if grep -q '^WARN' rules.log; then echo "warn=true" >> "$GITHUB_OUTPUT"; fi
+      - run: node tests/parity.test.js
+      - run: python3 scripts/build.py && python3 scripts/audit_site.py
+      - name: Trigger rebuild
+        run: |
+          date -u +%F > last_run.txt
+          git config user.name "longservicecheck-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add last_run.txt
+          git commit -m "Weekly check $(date -u +%F)" || exit 0
+          git push
+      - name: Open issue if rules need re-checking
+        if: steps.rules.outputs.warn == 'true'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          if ! gh issue list --state open --search "Rules need re-checking" | grep -q .; then
+            gh issue create --title "Rules need re-checking" --body "$(cat rules.log)"
+          fi

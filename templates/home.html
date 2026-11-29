@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Free · Every state and territory · Rules checked {{ fmt_date(rules.verified_on) }}</p>
+    <h1>Was your long service leave paid out correctly?</h1>
+    <p class="lede">Leaving a job after 5, 7 or 10+ years? Enter your dates and why your job ended. We work out what your state's law says you're owed, compare it with what you were paid, and give you a letter to send if it's short.</p>
+  </div>
+</section>
+{% set checker_title = "Check your payout" %}{% set preset = "" %}
+{% include "_checker.html" %}
+
+<section class="wrap block">
+  <h2>Long service leave on leaving a job, by state</h2>
+  <div class="table-scroll">
+  <table class="grid">
+    <thead><tr><th>State</th><th>Full entitlement</th><th>Paid out on leaving</th><th>Who to contact</th></tr></thead>
+    <tbody>
+    {% for s in rules.states %}
+      <tr><th scope="row"><a href="{{ url(s.code + '/') }}">{{ s.short }}</a></th><td>{{ s.full.text }}</td><td>{{ payout_short(s) }}</td><td>{{ s.regulator.name }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="muted">For employees covered by their state's long service leave law. Some awards, agreements and portable schemes set different rules. <a href="{{ url('rules-by-state/') }}">Full comparison and sources</a>.</p>
+</section>
+
+<section class="wrap block prose">
+  <h2>Where payouts usually go wrong</h2>
+  <p>Regulators keep prosecuting the same mistakes. Victoria's wage regulator found Coles underpaid almost $700,000 to 4,096 former staff, partly by mishandling unpaid leave, and charged Woolworths over more than $960,000 owed to 1,199 former employees. These are the things to check:</p>
+  <ol class="steps">
+    <li><b>Service left out.</b> Unpaid leave usually doesn't break your service, and in some states (like Victoria, up to 52 weeks) it still counts. Sick leave and illness absences generally count.</li>
+    <li><b>Casual gaps.</b> Casuals are covered in every state. A gap between shifts doesn't automatically reset your service.</li>
+    <li><b>The wrong weekly rate.</b> If your hours or pay changed, many states use an average over a longer period, and the higher figure.</li>
+    <li><b>Wrong reason, wrong answer.</b> Between the first threshold and 10 years, whether you're paid depends on why you left. Illness or a pressing family reason often qualifies even if you resigned.</li>
+    <li><b>Paid late.</b> Untaken leave you qualify for is owed when your employment ends, usually in your final pay.</li>
+  </ol>
+</section>
+
+<section class="wrap block faq">
+  <h2>Common questions</h2>
+  {% for q in faq %}
+  <details><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>
+  {% endfor %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script type="application/json" id="lsl-rules">{{ rules | tojson }}</script>
+<script src="{{ url('static/js/engine.js') }}?v={{ build.version }}"></script>
+<script src="{{ url('static/js/checker.js') }}?v={{ build.version }}"></script>
+{% endblock %}

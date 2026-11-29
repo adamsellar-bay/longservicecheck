@@ -1,0 +1,10 @@
+{
+  "brand": "LongServiceCheck",
+  "tagline": "Was your long service leave paid out correctly? Check it in a minute",
+  "domain": "https://longservicecheck.com.au",
+  "locale": "en-AU",
+  "contact_email": "hello@longservicecheck.com.au",
+  "corrections_email": "corrections@longservicecheck.com.au",
+  "analytics": {"cloudflare_web_analytics_token": ""},
+  "indexnow_key": "a6bb734aab7e4cb312f88e8a8f29e0eb"
+}

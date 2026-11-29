@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{{ url('') }}">Home</a> › <a href="{{ url('rules-by-state/') }}">Rules by state</a> › {{ s.short }}</p>
+    <h1>Long service leave in {{ s.name }}</h1>
+    <p class="lede">{{ s.headline }}. Checked against official {{ s.short }} sources on {{ fmt_date(rules.verified_on) }}, under the {{ s.act }}.</p>
+  </div>
+</section>
+{% set checker_title = "Check your " + s.short + " payout" %}{% set preset = s.code %}
+{% include "_checker.html" %}
+<div class="wrap two">
+  <article class="prose">
+    <div class="facts card">
+      <dl>
+        <div><dt>Full entitlement</dt><dd>{{ s.full.text }}</dd></div>
+        <div><dt>Paid out on leaving</dt><dd>{{ payout_short(s) }}</dd></div>
+        <div><dt>Casuals</dt><dd>Covered, if service is continuous</dd></div>
+        <div><dt>Who enforces it</dt><dd><a href="{{ s.regulator.url }}">{{ s.regulator.name }}</a>{% if s.regulator.phone %}, {{ s.regulator.phone }}{% endif %}</dd></div>
+      </dl>
+    </div>
+
+    <h2>When is long service leave paid out when you leave in {{ s.short }}?</h2>
+    <ul>{% for t in s.payout_text %}<li>{{ t }}</li>{% endfor %}</ul>
+
+    <h2>Worked example</h2>
+    <p>{{ example }}</p>
+
+    <h2>What counts as service</h2>
+    <ul>{% for t in s.service %}<li>{{ t }}</li>{% endfor %}</ul>
+
+    <h2>How the payout is calculated</h2>
+    <ul>{% for t in s.pay %}<li>{{ t }}</li>{% endfor %}</ul>
+    {% if s.change %}<p><b>Recent change:</b> {{ s.change }}</p>{% endif %}
+    {% if s.cash_out %}<p>{{ s.cash_out }}</p>{% endif %}
+
+    <h2>If you think you've been underpaid</h2>
+    <ol class="steps">
+      <li>Ask your employer, in writing, for the calculation: your service dates, any periods they didn't count, and the weekly rate. The checker above writes this letter for you.</li>
+      <li>Compare it with this page. Most differences come from service left out or the wrong weekly rate.</li>
+      <li>{{ s.regulator.how }}</li>
+    </ol>
+    <p>If your leave comes from an award or enterprise agreement rather than {{ s.short }}'s Act, contact the Fair Work Ombudsman on 13 13 94.</p>
+
+    <h2>Portable long service leave</h2>
+    <p>{{ s.portable }} <a href="{{ url('portable-long-service-leave/') }}">How portable schemes work</a>.</p>
+
+    <h2>Questions</h2>
+    {% for q in faq %}<details><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>{% endfor %}
+
+    <h2>Sources</h2>
+    <ul class="sources">{% for src in s.sources %}<li><a href="{{ src.url }}">{{ src.label }}</a></li>{% endfor %}</ul>
+    <p class="muted">General information, not legal advice. If anything here doesn't match the official source, the official source wins. <a href="{{ url('corrections/') }}">Tell us</a> and we'll fix it.</p>
+  </article>
+  <aside class="side">
+    <div class="card">
+      <h2 class="h3">Other states</h2>
+      <ul class="plain">{% for o in rules.states if o.code != s.code %}<li><a href="{{ url(o.code + '/') }}">Long service leave {{ o.short }}</a></li>{% endfor %}</ul>
+      <h2 class="h3">More</h2>
+      <ul class="plain"><li><a href="{{ url('rules-by-state/') }}">Every state compared</a></li><li><a href="{{ url('portable-long-service-leave/') }}">Portable schemes</a></li></ul>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script type="application/json" id="lsl-rules">{{ rules | tojson }}</script>
+<script src="{{ url('static/js/engine.js') }}?v={{ build.version }}"></script>
+<script src="{{ url('static/js/checker.js') }}?v={{ build.version }}"></script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero hero-sm">
+  <div class="wrap">
+    <p class="crumbs"><a href="{{ url('') }}">Home</a> › Rules by state</p>
+    <h1>Long service leave in every state and territory</h1>
+    <p class="lede">How much you get, when it's paid out if you leave, and who enforces it. Checked against each state's official pages on {{ fmt_date(rules.verified_on) }}.</p>
+  </div>
+</section>
+<div class="wrap block">
+  <div class="table-scroll">
+  <table class="grid">
+    <thead><tr><th>State</th><th>Law</th><th>Full entitlement</th><th>Earliest payout on leaving</th><th>Paid for any reason from</th><th>Enforced by</th></tr></thead>
+    <tbody>
+    {% for s in rules.states %}
+      <tr>
+        <th scope="row"><a href="{{ url(s.code + '/') }}">{{ s.name }}</a></th>
+        <td>{{ s.act }}</td>
+        <td>{{ s.full.text }}</td>
+        <td>{{ s.payout[0]['from'] }} years{% if s.payout[0].reasons != 'any' %} (set reasons){% endif %}</td>
+        <td>{{ any_from_text(s) }}</td>
+        <td>{{ s.regulator.name }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <div class="prose">
+    <h2>What stands out</h2>
+    <ul>
+      <li>Victoria is the simplest: after 7 years, everything you've accrued is paid when you leave, whatever the reason.</li>
+      <li>NSW and the ACT have the earliest pro rata: from 5 years, but only for set reasons such as redundancy or illness.</li>
+      <li>Queensland, Tasmania and the NT pay pro rata from 7 years only for set reasons. A plain resignation before 10 years gets nothing.</li>
+      <li>WA and SA pay pro rata from 7 years even if you resign. Only dismissal for serious misconduct rules it out.</li>
+      <li>SA and the NT give the most leave (13 weeks at 10 years) but count completed years only.</li>
+    </ul>
+    <h2>Sources</h2>
+    <ul class="sources">{% for s in rules.states %}{% for src in s.sources %}<li><a href="{{ src.url }}">{{ src.label }}</a></li>{% endfor %}{% endfor %}</ul>
+  </div>
+</div>
+{% endblock %}
